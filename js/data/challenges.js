@@ -1,0 +1,162 @@
+// ScienceLab 9 – 4-Level Science Challenges (Cơ bản / Trung bình / Nâng cao / Chuyên sâu)
+window.ScienceLab = window.ScienceLab || {};
+ScienceLab.data = ScienceLab.data || {};
+
+ScienceLab.data.challenges = [
+  {
+    id: 'ch-phy-1',
+    subject: 'physics',
+    level: 'Cơ bản',
+    points: 10,
+    title: 'Định luật phản xạ ánh sáng',
+    question: 'Chiếu một tia sáng tới gương phẳng sao cho tia tới hợp với mặt gương một góc 35°. Góc phản xạ i\' bằng bao nhiêu?',
+    options: ['35°', '55°', '70°', '145°'],
+    answer: 1,
+    hint: 'Góc tới i là góc hợp bởi tia tới và PHÁP TUYẾN (vuông góc với mặt gương), không phải mặt gương!',
+    explanation: 'Pháp tuyến vuông góc mặt gương (90°), nên góc tới i = 90° - 35° = 55°. Theo định luật phản xạ ánh sáng, i\' = i = 55°.',
+    labRoute: 'physics', labSub: 'optics-reflection'
+  },
+  {
+    id: 'ch-phy-2',
+    subject: 'physics',
+    level: 'Trung bình',
+    points: 15,
+    title: 'Vị trí tạo ảnh ảo của thấu kính hội tụ',
+    question: 'Thấu kính hội tụ có tiêu cự f = 15 cm. Để thu được ảnh ảo cùng chiều lớn gấp 3 lần vật, phải đặt vật cách thấu kính bao nhiêu cm?',
+    options: ['5 cm', '10 cm', '20 cm', '45 cm'],
+    answer: 1,
+    hint: 'Ảnh ảo cùng chiều: k = -d\'/d = +3 ⇒ d\' = -3d. Thay vào công thức 1/f = 1/d + 1/d\'.',
+    explanation: 'Ta có d\' = -3d. Thế vào 1/15 = 1/d - 1/(3d) = 2/(3d) ⇒ 3d = 30 ⇒ d = 10 cm (nằm trong khoảng tiêu cự OF, thỏa điều kiện ảnh ảo).',
+    labRoute: 'physics', labSub: 'optics-convex'
+  },
+  {
+    id: 'ch-phy-3',
+    subject: 'physics',
+    level: 'Nâng cao',
+    points: 20,
+    title: 'Tăng gấp đôi vận tốc và bảo toàn cơ năng',
+    question: 'Một viên bi khối lượng 0.5 kg được thả trượt không ma sát từ độ cao h = 2 m (g = 10 m/s²). Vận tốc của bi ở chân máng trượt (h = 0) xấp xỉ bao nhiêu?',
+    options: ['4.47 m/s', '6.32 m/s', '10.0 m/s', '20.0 m/s'],
+    answer: 1,
+    hint: 'Bảo toàn cơ năng: mgh = ½mv² ⇒ khối lượng m tự triệt tiêu, v = √(2gh).',
+    explanation: 'Wt(đỉnh) = 0.5 × 10 × 2 = 10 J = Wđ(chân). Suy ra v = √(2 × 10 × 2) = √40 ≈ 6.32 m/s.',
+    labRoute: 'physics', labSub: 'energy'
+  },
+  {
+    id: 'ch-phy-4',
+    subject: 'physics',
+    level: 'Chuyên sâu',
+    points: 25,
+    title: 'Phân tích mạch điện hỗn hợp',
+    question: 'Mạch gồm R₁ = 6 Ω nối tiếp với cụm song song (R₂ = 12 Ω // R₃ = 12 Ω), mắc vào nguồn U = 18 V. Hiệu điện thế trên hai đầu R₁ bằng bao nhiêu?',
+    options: ['6 V', '9 V', '12 V', '15 V'],
+    answer: 1,
+    hint: 'Tính R₂₃ = (R₂×R₃)/(R₂+R₃) trước, sau đó tính R_tđ, I mạch chính, rồi U₁ = I × R₁.',
+    explanation: 'R₂₃ = (12×12)/(12+12) = 6 Ω. Vậy R_tđ = R₁ + R₂₃ = 6 + 6 = 12 Ω. Dòng mạch chính I = 18/12 = 1.5 A. Suy ra U₁ = 1.5 × 6 = 9 V.',
+    labRoute: 'physics', labSub: 'electricity'
+  },
+  {
+    id: 'ch-chem-1',
+    subject: 'chemistry',
+    level: 'Cơ bản',
+    points: 10,
+    title: 'Nhận biết Alkane và Alkene',
+    question: 'Phân tử nào sau đây có chứa liên kết đôi C=C và làm mất màu dung dịch Br₂ ở điều kiện thường?',
+    options: ['CH₄ (Methane)', 'C₂H₆ (Ethane)', 'C₂H₄ (Ethylene)', 'C₃H₈ (Propane)'],
+    answer: 2,
+    hint: 'Alkene có công thức chung CₙH₂ₙ (n ≥ 2) với 1 liên kết đôi C=C.',
+    explanation: 'C₂H₄ thuộc dãy đồng đẳng Alkene (CH₂=CH₂), có 1 liên kết đôi C=C dễ bị phá vỡ để cộng Br₂ làm mất màu dung dịch bromine.',
+    labRoute: 'chemistry', labSub: 'molecular'
+  },
+  {
+    id: 'ch-chem-2',
+    subject: 'chemistry',
+    level: 'Trung bình',
+    points: 15,
+    title: 'Kiểm tra hóa trị hợp chất hữu cơ',
+    question: 'Theo quy tắc hóa trị (C = IV, H = I, O = II), công thức phân tử nào dưới đây KHÔNG tồn tại?',
+    options: ['CH₄O', 'C₂H₆O', 'C₂H₅', 'CH₂O₂'],
+    answer: 2,
+    hint: 'Đối với hydrocarbon chỉ chứa C và H, số nguyên tử H luôn là số CHẴN!',
+    explanation: 'Mỗi nguyên tử C có hóa trị IV, nên trong phân tử hydrocarbon mạch hở hay vòng, số nguyên tử H phải luôn chẵn. C₂H₅ chỉ là gốc ethyl (thiếu 1 liên kết), không phải phân tử bền.',
+    labRoute: 'chemistry', labSub: 'hydrocarbon'
+  },
+  {
+    id: 'ch-chem-3',
+    subject: 'chemistry',
+    level: 'Nâng cao',
+    points: 20,
+    title: 'Thể tích khí CO₂ khi đốt cháy Ethylene',
+    question: 'Đốt cháy hoàn toàn 0.1 mol Ethylene (C₂H₄). Tỉ lệ mol giữa CO₂ và H₂O thu được là:',
+    options: ['1 : 2', '2 : 1', '1 : 1', '2 : 3'],
+    answer: 2,
+    hint: 'Viết và cân bằng phương trình C₂H₄ + 3O₂ → 2CO₂ + 2H₂O.',
+    explanation: 'C₂H₄ + 3O₂ → 2CO₂ + 2H₂O. Khi đốt cháy hoàn toàn bất kỳ alkene nào (CₙH₂ₙ), số mol CO₂ và H₂O luôn bằng nhau (n(CO₂) : n(H₂O) = 1 : 1).',
+    labRoute: 'chemistry', labSub: 'reactions'
+  },
+  {
+    id: 'ch-chem-4',
+    subject: 'chemistry',
+    level: 'Chuyên sâu',
+    points: 25,
+    title: 'Phân biệt Ethanol và Acetic acid',
+    question: 'Trong phòng thí nghiệm, nếu cho cùng một mẩu Na vào hai ống nghiệm chứa Ethanol (dư) và Acetic acid (dư), điều nào ĐÚNG?',
+    options: ['Chỉ có acetic acid sủi bọt khí', 'Chỉ có ethanol sủi bọt khí', 'Cả hai đều giải phóng khí H₂', 'Tạo ra ester có mùi thơm'],
+    answer: 2,
+    hint: 'Cả nhóm –OH (của ethanol) và nhóm –COOH (của acetic acid) đều chứa nguyên tử H linh động!',
+    explanation: 'Cả hai chất đều phản ứng với Na giải phóng khí H₂ (acetic acid phản ứng mạnh hơn). Để phân biệt nhanh, dùng quỳ tím hoặc đá vôi CaCO₃ (chỉ acetic acid làm quỳ hóa đỏ và sủi bọt CO₂).',
+    labRoute: 'chemistry', labSub: 'reactions'
+  },
+  {
+    id: 'ch-bio-1',
+    subject: 'biology',
+    level: 'Cơ bản',
+    points: 10,
+    title: 'Điểm khác biệt giữa DNA và RNA',
+    question: 'Loại nucleotide nào có mặt trong RNA nhưng KHÔNG có trong DNA?',
+    options: ['Adenine (A)', 'Thymine (T)', 'Uracil (U)', 'Cytosine (C)'],
+    answer: 2,
+    hint: 'DNA gồm 4 loại A, T, G, C; còn RNA thay T bằng một nucleotide khác.',
+    explanation: 'RNA gồm 4 loại nucleotide là A, U, G, C. Uracil (U) thay thế cho Thymine (T) có trong DNA.',
+    labRoute: 'biology', labSub: 'dna'
+  },
+  {
+    id: 'ch-bio-2',
+    subject: 'biology',
+    level: 'Trung bình',
+    points: 15,
+    title: 'Tính số liên kết hydrogen của gen',
+    question: 'Một đoạn phân tử DNA có tổng cộng 2000 nucleotide, trong đó số A = 400. Số liên kết hydrogen của đoạn DNA này là:',
+    options: ['2400', '2600', '2800', '3000'],
+    answer: 1,
+    hint: 'Theo nguyên tắc bổ sung: A = T, G = C và A + G = N/2. Sau đó tính H = 2A + 3G.',
+    explanation: 'N/2 = 1000 ⇒ G = 1000 - A = 1000 - 400 = 600. Số liên kết hydrogen H = 2A + 3G = 2(400) + 3(600) = 800 + 1800 = 2600.',
+    labRoute: 'biology', labSub: 'dna'
+  },
+  {
+    id: 'ch-bio-3',
+    subject: 'biology',
+    level: 'Nâng cao',
+    points: 20,
+    title: 'Đếm NST trong Giảm phân',
+    question: 'Ruồi giấm có bộ NST lưỡng bội 2n = 8. Ở Kỳ sau của Giảm phân I, trong tế bào đang có trạng thái và số lượng NST nào?',
+    options: ['8 NST kép', '8 NST đơn', '16 NST đơn', '4 NST kép'],
+    answer: 0,
+    hint: 'Ở Giảm phân I, tâm động CHƯA tách nhau — các NST kép trong cặp tương đồng phân li về 2 cực.',
+    explanation: 'Tại kỳ sau giảm phân I, mỗi cặp NST tương đồng tách nhau về 2 cực nhưng từng NST vẫn ở trạng thái kép → tổng số vẫn là 8 NST kép (4 kép về mỗi cực).',
+    labRoute: 'biology', labSub: 'division'
+  },
+  {
+    id: 'ch-bio-4',
+    subject: 'biology',
+    level: 'Chuyên sâu',
+    points: 25,
+    title: 'Xác suất phép lai Mendel 2 cặp tính trạng',
+    question: 'Cho phép lai AaBb × Aabb (trội hoàn toàn, phân li độc lập). Tỉ lệ kiểu hình mang CẢ HAI tính trạng trội (A_B_) ở đời con là:',
+    options: ['9/16 (56.25%)', '6/16 (37.5%)', '3/16 (18.75%)', '4/16 (25%)'],
+    answer: 1,
+    hint: 'Tách riêng 2 phép lai đơn: (Aa × Aa) và (Bb × bb), rồi nhân xác suất lại!',
+    explanation: 'Aa × Aa → 3/4 A_ (trội). Bb × bb → 1/2 B_ (trội). Vậy P(A_B_) = (3/4) × (1/2) = 3/8 = 6/16 = 37.5%.',
+    labRoute: 'biology', labSub: 'genetics'
+  }
+];
