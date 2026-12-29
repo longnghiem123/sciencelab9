@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScienceLab 9 – Phòng thí nghiệm Khoa học ảo tương tác</title>
+  <meta name="description" content="Nền tảng phòng thí nghiệm ảo và mô phỏng khoa học tương tác 2D/3D dành cho học sinh Khoa học tự nhiên lớp 9 Việt Nam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile sidebar backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand" data-route="home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(0 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"></ellipse>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ScienceLab <span class="brand-badge">KHTN 9</span></div>
+          <div class="brand-sub">Virtual Science Lab</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Điều hướng chính">
+        <!-- Rendered dynamically by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-stat">
+          <div class="sidebar-stat-row">
+            <span>Tiến độ thử thách</span>
+            <strong id="sidebar-progress-text" style="color:var(--text-primary)">0/12</strong>
+          </div>
+          <div class="progress-track">
+            <div id="sidebar-progress-bar" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <div style="font-size:11px; color:var(--text-dim); text-align:center;">
+          “Learn by Exploring – Understand by Experimenting”
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-btn" aria-label="Mở menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>ScienceLab 9</span>
+            <span>/</span>
+            <strong>Trang chủ</strong>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="quick-search-btn" class="btn btn-sm btn-ghost hide-sm" title="Tìm nhanh mô phỏng & bài học">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Tìm kiếm
+          </button>
+          <button id="open-notebook-btn" class="btn btn-sm hide-sm" data-route="notebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Sổ tay <span id="topbar-nb-count" class="nav-pill" style="margin-left:2px;">0</span>
+          </button>
+          <button id="open-ai-btn" class="btn btn-sm btn-ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+            Trợ lý AI
+          </button>
+        </div>
+      </header>
+
+      <main id="app-content" class="content-wrap" role="main">
+        <!-- Active view rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- AI Science Assistant Slide-over Drawer -->
+  <div id="ai-backdrop" class="drawer-backdrop"></div>
+  <aside id="ai-drawer" class="ai-drawer" aria-label="Trợ lý AI Khoa học">
+    <!-- Rendered by aiDrawer.js -->
+  </aside>
+
+  <!-- Modal Root -->
+  <div id="modal-root"></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+
+  <!-- Core Modules -->
+  <script defer src="js/core/storage.js"></script>
+  <script defer src="js/core/ui.js"></script>
+  <script defer src="js/core/renderer3d.js"></script>
+  <script defer src="js/core/app.js"></script>
+
+  <!-- Data Modules -->
+  <script defer src="js/data/molecules.js"></script>
+  <script defer src="js/data/curriculum.js"></script>
+  <script defer src="js/data/challenges.js"></script>
+  <script defer src="js/data/aiKnowledge.js"></script>
+
+  <!-- Physics Simulations -->
+  <script defer src="js/labs/physics/optics.js"></script>
+  <script defer src="js/labs/physics/workPower.js"></script>
+  <script defer src="js/labs/physics/energy.js"></script>
+  <script defer src="js/labs/physics/electricity.js"></script>
+
+  <!-- Chemistry Simulations -->
+  <script defer src="js/labs/chemistry/moleculesLab.js"></script>
+  <script defer src="js/labs/chemistry/hydrocarbon.js"></script>
+  <script defer src="js/labs/chemistry/reactions.js"></script>
+
+  <!-- Biology Simulations -->
+  <script defer src="js/labs/biology/dnaRna.js"></script>
+  <script defer src="js/labs/biology/chromosome.js"></script>
+  <script defer src="js/labs/biology/cellDivision.js"></script>
+  <script defer src="js/labs/biology/genetics.js"></script>
+
+  <!-- Pages & AI Drawer -->
+  <script defer src="js/pages/aiDrawer.js"></script>
+  <script defer src="js/pages/home.js"></script>
+  <script defer src="js/pages/labs.js"></script>
+  <script defer src="js/pages/library.js"></script>
+  <script defer src="js/pages/challenges.js"></script>
+  <script defer src="js/pages/notebook.js"></script>
+  <script defer src="js/pages/about.js"></script>
+</body>
+</html>
