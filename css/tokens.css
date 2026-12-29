@@ -1,0 +1,119 @@
+/* ScienceLab 9 Design Tokens */
+:root {
+  /* Core Surfaces - Modern Scientific Laboratory (Dark Navy) */
+  --bg-deep: #060f1e;
+  --bg-base: #0a1628;
+  --bg-sidebar: #081222;
+  --bg-surface: #0f2038;
+  --bg-surface-2: #142a49;
+  --bg-surface-3: #1b365d;
+  --bg-canvas: #071326;
+  --bg-glass: rgba(15, 32, 56, 0.78);
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.13);
+  --border-medium: rgba(148, 163, 184, 0.24);
+  --border-strong: rgba(148, 163, 184, 0.38);
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Subject Identity Accents */
+  --physics: #38bdf8;
+  --physics-strong: #0ea5e9;
+  --physics-deep: #0369a1;
+  --physics-soft: rgba(56, 189, 248, 0.13);
+  --physics-border: rgba(56, 189, 248, 0.34);
+
+  --chemistry: #34d399;
+  --chemistry-strong: #10b981;
+  --chemistry-deep: #047857;
+  --chemistry-soft: rgba(52, 211, 153, 0.13);
+  --chemistry-border: rgba(52, 211, 153, 0.34);
+
+  --biology: #a78bfa;
+  --biology-strong: #8b5cf6;
+  --biology-deep: #6d28d9;
+  --biology-soft: rgba(167, 139, 250, 0.14);
+  --biology-border: rgba(167, 139, 250, 0.35);
+
+  /* Semantic Accents */
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.14);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Radius */
+  --sidebar-width: 262px;
+  --topbar-height: 62px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(2, 8, 23, 0.35);
+  --shadow-md: 0 10px 30px rgba(2, 8, 23, 0.45);
+  --shadow-lg: 0 20px 55px rgba(2, 8, 23, 0.6);
+  --glow-physics: 0 0 28px rgba(56, 189, 248, 0.18);
+  --glow-chemistry: 0 0 28px rgba(52, 211, 153, 0.18);
+  --glow-biology: 0 0 28px rgba(167, 139, 250, 0.18);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-normal: 260ms var(--ease);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 900px 500px at 18% -8%, rgba(56, 189, 248, 0.08), transparent 60%),
+    radial-gradient(ellipse 750px 460px at 90% 4%, rgba(167, 139, 250, 0.07), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 55% 105%, rgba(52, 211, 153, 0.06), transparent 60%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4, p { margin: 0; }
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(6, 15, 30, 0.4); }
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.42); }
